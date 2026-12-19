@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIPBD Offline – Perencanaan Berbasis Data</title>
+<link rel="icon" href="assets/logo-dinas.webp"><title>SIPBD Offline – Perencanaan Berbasis Data</title>
 <style>
 :root{--p:#5b3df5;--p2:#8b6dff;--ink:#1d1a3b;--mut:#6b6a85;--ln:#e7e6f2}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#eef0fb,#f7f7fc);color:var(--ink);display:flex;min-height:100vh}
@@ -104,6 +104,7 @@ aside nav .gb2 button.on{background:linear-gradient(90deg,#1a62f5,#3d90ff);box-s
 aside>small{border:0;padding:2px 6px 0;text-align:left;font-size:11.5px;opacity:1;color:#e6efff}
 aside>small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fe07c;margin-right:6px}
 
+.brand i.bl{background:#fff;padding:1px;box-shadow:0 0 0 2px #ffffff88,0 6px 16px #0a2a8088}.brand i.bl img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
 /* header atas */
 .hdr{position:sticky;top:0;z-index:8;height:65px;display:flex;align-items:center;gap:16px;padding:0 24px 0 28px;background:linear-gradient(180deg,#fff,#eef5ff);border-bottom:1px solid #d3e3f8;box-shadow:0 2px 10px #1a4fa01a}
 .hm{background:none;border:0;cursor:pointer;display:grid;gap:5px;padding:6px}.hm i{display:block;width:32px;height:4px;border-radius:3px;background:#14246b}
@@ -179,7 +180,7 @@ aside>small i{display:inline-block;width:8px;height:8px;border-radius:50%;backgr
  .d-cards{grid-template-columns:minmax(0,1fr)}.d-sum{padding:16px;flex-wrap:wrap;justify-content:center}.d-stp{flex-wrap:wrap;gap:8px 0}.d-sp{flex:0 0 25%}.d-arr{display:none}.d-rm{flex-wrap:wrap}.brand i{width:44px;height:44px}}
 @media print{.hdr{display:none!important}}
 </style></head><body>
-<aside><div class="brand"><i><svg width="34" height="34" viewBox="0 0 34 34"><rect x="4" y="16" width="6" height="14" rx="1.5" fill="#fff"/><rect x="14" y="8" width="6" height="22" rx="1.5" fill="#fff"/><rect x="24" y="12" width="6" height="18" rx="1.5" fill="#fff"/><path d="M4 12L13 5L21 9L30 2" stroke="#ffe45c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></i><div><b>SIPBD</b><small>Perencanaan Berbasis Data</small></div></div><nav id="nav"></nav><button class="auto no" data-a="pipe"><span>⚙</span>Susun Otomatis</button><small><i></i>Mode offline - data tersimpan di perangkat</small></aside>
+<aside><div class="brand"><i class="bl"><img src="assets/logo-dinas.webp" alt="Logo Dinas Pendidikan Kabupaten Bekasi"></i><div><b>SIPBD</b><small>Perencanaan Berbasis Data</small></div></div><nav id="nav"></nav><button class="auto no" data-a="pipe"><span>⚙</span>Susun Otomatis</button><small><i></i>Mode offline - data tersimpan di perangkat</small></aside>
 <div id="w"><header class="hdr"><button class="hm" id="hm" type="button" aria-label="Buka atau tutup menu"><i></i><i></i><i></i></button><span class="hsep"></span><span class="ht"><span id="phi">🏠</span><b id="pgt">Dashboard</b></span><div class="hr2"><span class="d-off"><i>✓</i>Mode Offline</span><span class="hsep"></span><button class="bell" id="bell" type="button" aria-label="Notifikasi">🔔<em id="bn">3</em></button><div class="adm"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="none"/><path d="M6 48Q8 33 24 31Q40 33 42 48Z" fill="#14246b"/><path d="M19 31L24 41L29 31Z" fill="#fff"/><path d="M23 33L24 42L25 33Z" fill="#d3202c"/><circle cx="24" cy="20" r="9" fill="#f2c8a2"/><path d="M15 19Q15 9 24 10Q33 9 33 19Q29 13 24 14Q19 13 15 19Z" fill="#1d1b25"/></svg><b>Admin</b><u></u></div></div></header>
 <main id="v"></main></div><div id="m" hidden></div>
 <script src="lib/xlsx.min.js"></script>
@@ -1054,15 +1055,12 @@ const heroSVG=()=>`<svg class="d-hero" viewBox="0 0 1386 257" preserveAspectRati
 <defs><linearGradient id="shb" x1="0" x2="1"><stop offset="0" stop-color="#0a38b0"/><stop offset=".5" stop-color="#1560e2"/><stop offset="1" stop-color="#52b0ff"/></linearGradient>
 <linearGradient id="shy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff27a"/><stop offset=".55" stop-color="#ffd21f"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient>
 <pattern id="shw" width="30" height="62" patternUnits="userSpaceOnUse"><rect x="5" y="8" width="20" height="40" fill="#86bff0" stroke="#fff" stroke-width="3"/></pattern>
-<path id="shp" d="M71 125A70 70 0 0 1 211 125"/>
+<linearGradient id="shm"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/></linearGradient><mask id="shk"><rect x="714" width="672" height="257" fill="url(#shm)"/></mask><path id="shp" d="M71 125A70 70 0 0 1 211 125"/>
 <g id="shg"><path d="M141 100C120 90 96 100 86 128C102 122 112 126 118 138C108 140 100 150 100 160C120 150 130 150 141 170Z" fill="#fff"/></g></defs>
 <rect width="1386" height="257" fill="url(#shb)"/><circle cx="1020" cy="70" r="270" fill="#8ccaff" opacity=".35"/>
 <path d="M600 257L780 150L900 200L1010 120L1150 210L1386 130V257Z" fill="#2b78d8" opacity=".5"/>
 <g fill="#38a844"><ellipse cx="38" cy="26" rx="46" ry="15" transform="rotate(38 38 26)"/><ellipse cx="78" cy="14" rx="40" ry="13" transform="rotate(12 78 14)"/><ellipse cx="14" cy="70" rx="38" ry="12" transform="rotate(62 14 70)"/><ellipse cx="62" cy="58" rx="34" ry="11" fill="#5cc352" transform="rotate(40 62 58)"/></g>
-<circle cx="141" cy="125" r="84" fill="#fff"/><circle cx="141" cy="125" r="78" fill="#0e3fb5"/><circle cx="141" cy="130" r="52" fill="#fff" opacity=".13"/>
-<text font-size="12.5" font-weight="800" fill="#fff" letter-spacing="1.6"><textPath href="#shp" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath></text>
-<use href="#shg"/><use href="#shg" transform="translate(282 0) scale(-1 1)"/><circle cx="141" cy="96" r="9" fill="#fff"/>
-<path d="M141 108C127 126 127 150 141 158C155 150 155 126 141 108Z" fill="#ffc107"/><path d="M141 126C135 137 136 148 141 152C146 148 147 137 141 126Z" fill="#e53935"/>
+<image href="assets/logo-tutwuri.webp" x="55" y="38" width="172" height="174" preserveAspectRatio="xMidYMid meet"/>
 <path d="M0 214C90 216 190 234 262 257H0Z" fill="#ffc21a"/><path d="M0 232C70 234 140 244 190 257H0Z" fill="#fff"/>
 <g font-style="italic" font-weight="800">
 <text x="294" y="50" font-size="40" textLength="374" lengthAdjust="spacingAndGlyphs" fill="#06236f" opacity=".5">Selamat Datang di</text>
@@ -1073,25 +1071,10 @@ const heroSVG=()=>`<svg class="d-hero" viewBox="0 0 1386 257" preserveAspectRati
 <text x="291" y="172" font-size="25" textLength="320" lengthAdjust="spacingAndGlyphs" fill="#12236c">Perencanaan Berbasis Data</text>
 <g font-size="19.5" font-weight="600" fill="#fff"><text x="293" y="211" textLength="318" lengthAdjust="spacingAndGlyphs">“Ubah data Rapor Pendidikan menjadi</text>
 <text x="255" y="237" textLength="429" lengthAdjust="spacingAndGlyphs">rencana kerja dan anggaran sekolah yang terukur.”</text></g></g>
-<g><path d="M720 257C712 200 718 130 748 100L770 100V257Z" fill="#1e7f33"/><circle cx="738" cy="92" r="46" fill="#2f9a40"/><circle cx="772" cy="130" r="38" fill="#3aa84a"/><circle cx="716" cy="140" r="34" fill="#1f7a32"/></g>
-<rect x="760" y="62" width="530" height="195" fill="#f1eee6"/>
-<polygon points="742,72 1010,6 1294,20 1294,66 1010,60" fill="#d6403c"/><polygon points="742,72 1010,60 1294,66 1294,74 1010,68 742,80" fill="#a02828"/>
-<rect x="772" y="82" width="506" height="62" fill="url(#shw)"/><rect x="772" y="164" width="506" height="62" fill="url(#shw)"/>
-<rect x="950" y="62" width="150" height="195" fill="#fff"/><g fill="#e4e1d8"><rect x="960" y="70" width="12" height="187"/><rect x="990" y="70" width="12" height="187"/><rect x="1048" y="70" width="12" height="187"/><rect x="1078" y="70" width="12" height="187"/></g>
-<g><path d="M1300 257V140H1326V257Z" fill="#1e7f33"/><circle cx="1330" cy="110" r="52" fill="#2f9a40"/><circle cx="1366" cy="160" r="42" fill="#3aa84a"/><circle cx="1308" cy="170" r="34" fill="#1f7a32"/></g>
-<rect y="236" width="1386" height="21" fill="#4aa74a" opacity=".55"/>
-${kid(1009,0,1)}${kid(1102,0)}${kid(1172,1)}${kid(1274,1)}
-<rect x="1290" y="196" width="46" height="58" rx="5" fill="#2457c5" transform="rotate(8 1313 225)"/>
+<image href="assets/hero-kanan.webp" x="714" y="0" width="672" height="257" mask="url(#shk)"/>
 </svg>`;
 
-const footSVG=()=>`<svg class="d-foot" viewBox="0 0 1386 95" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bersama Mewujudkan Pendidikan yang Lebih Baik">
-<defs><linearGradient id="sfb" x1="0" x2="1"><stop offset="0" stop-color="#0a3fbd"/><stop offset=".5" stop-color="#1769e8"/><stop offset="1" stop-color="#63b6ff"/></linearGradient></defs>
-<rect width="1386" height="95" fill="url(#sfb)"/><path d="M0 70C200 55 420 88 640 95H0Z" fill="#ffc21a" opacity=".9"/><path d="M0 82C160 74 330 92 470 95H0Z" fill="#fff"/>
-<g transform="translate(22 6)"><path d="M30 36L92 8V78L30 58Z" fill="#ffb300"/><ellipse cx="94" cy="43" rx="10" ry="35" fill="#ffd54f"/><rect x="14" y="34" width="22" height="26" rx="5" fill="#e65100"/><path d="M40 62L52 86L66 84L58 66Z" fill="#e65100"/><g stroke="#ffd54f" stroke-width="5" stroke-linecap="round"><path d="M112 20L128 8"/><path d="M116 43H136"/><path d="M112 66L128 78"/></g></g>
-<g font-style="italic"><text x="159" y="40" font-size="32" font-weight="800" textLength="566" lengthAdjust="spacingAndGlyphs" fill="#fff">Bersama Mewujudkan Pendidikan yang Lebih Baik</text>
-<text x="259" y="71" font-size="14.5" font-weight="600" textLength="352" lengthAdjust="spacingAndGlyphs" fill="#fff">SIPBD - Dinas Pendidikan Kabupaten Bekasi</text></g>
-<path d="M236 66H252M618 66H634" stroke="#fff" stroke-width="2.5"/>
-<g><circle cx="1030" cy="62" r="34" fill="#2f9a40"/><circle cx="1066" cy="72" r="28" fill="#3aa84a"/><rect x="1080" y="56" width="256" height="34" fill="#f6efe0"/><rect x="1080" y="50" width="256" height="8" fill="#c93b32"/><rect x="1180" y="22" width="46" height="68" fill="#f6efe0"/><path d="M1172 24L1203 4L1234 24Z" fill="#c93b32"/><rect x="1200" y="0" width="6" height="8" fill="#c93b32"/><g fill="#8fbfe8"><rect x="1100" y="64" width="10" height="16"/><rect x="1124" y="64" width="10" height="16"/><rect x="1148" y="64" width="10" height="16"/><rect x="1252" y="64" width="10" height="16"/><rect x="1276" y="64" width="10" height="16"/><rect x="1300" y="64" width="10" height="16"/></g><circle cx="1360" cy="66" r="30" fill="#2f9a40"/><rect y="84" x="1000" width="386" height="11" fill="#4aa74a"/></g></svg>`;
+const footSVG=()=>`<img class="d-foot" src="assets/footer.webp" alt="Bersama Mewujudkan Pendidikan yang Lebih Baik - SIPBD, Dinas Pendidikan Kabupaten Bekasi">`;
 
 function dashView(){
  const D=dbData(),yr=S.th||new Date().getFullYear(),now=new Date(),
