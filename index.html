@@ -610,7 +610,7 @@ const SBU=[['Konsumsi rapat: makan','Orang/kali',45000,'§21 hal. 64'],['Konsums
 ['Sewa kursi lipat','Buah',8000,'§13 hal. 49'],['Sewa kursi plastik','Buah',4500,'§13 hal. 49'],['Sewa meja','Buah',75000,'§13 hal. 49'],['Sewa tenda sarnafil 3x3','Buah',650000,'§13 hal. 50'],['Sewa sound system kecil 3.000 watt','Hari',4500000,'§13 hal. 50'],
 ['Digitalisasi arsip kertas A4 s.d. A3','Lembar',5000,'§32 hal. 70'],['Penerjemah bahasa Inggris ke Indonesia','Halaman jadi',152000,'§8 hal. 38']];
 const IDXN=[0,1,2,3,4,8,5,7,6];
-function norm(){S.sch=Object.assign({jenjang:'SD',murid:0},S.sch);S.rk=Object.assign({honor:15,pem:12,daya:8,buku:10,neg:1,honorN:0,pagMan:0},S.rk);
+function norm(){S.sch=Object.assign({jenjang:'SD',murid:0},S.sch);S.rk=Object.assign({honor:15,pem:12,daya:8,buku:10,bukuMax:30,neg:1,honorN:0,pagMan:0},S.rk);
  S.tarif=Object.assign({TK:650000,SD:960000,SMP:1100000},S.tarif||{});if(!S.ang)S.ang={};
  KOM.forEach(k=>{if(!Array.isArray(S.ang[k])||!S.ang[k].length)S.ang[k]=[...ANG0[k]]})}
 function syncPagu(){norm();const t=+S.tarif[S.sch.jenjang]||0,m=+S.sch.murid||0;S.pagu=(+S.rk.pagMan>0)?+S.rk.pagMan:t*m;return S.pagu}
@@ -668,7 +668,9 @@ function compFill(kom,amt,acts){amt=Math.round(amt);if(amt<=0)return;const ac=ac
 const manSum=k=>S.ark.filter(x=>x.kom==k).reduce((a,x)=>a+x.jml*x.harga,0);
 function genRkas(){syncPagu();const K=S.rk,P=+S.pagu||0;if(!P)return toast('Isi jenjang dan jumlah murid (atau pagu manual) terlebih dahulu');
  jc=S.sch.jenjang=='TK'?'T':S.sch.jenjang=='SMP'?'M':'S';mo=0;
- const _sv=S.ark.slice(),bail=m=>{S.ark=_sv;toast(m)};S.ark=S.ark.filter(x=>!x.auto&&!(x.harga==0&&!x.uraian));bukuToArk();const A=P-tot();if(A<=0)return bail('Belanja manual dan buku melebihi pagu. Nonaktifkan sebagian buku.');
+ const _sv=S.ark.slice(),bail=m=>{S.ark=_sv;toast(m)};S.ark=S.ark.filter(x=>!x.auto&&!(x.harga==0&&!x.uraian));bukuToArk();
+ let _bt=0;{const lim=P*Math.max(+K.buku||10,+K.bukuMax||30)/100;while(manSum(KB)>lim){let j=-1;for(let q=S.ark.length-1;q>=0;q--)if(S.ark[q].auto&&S.ark[q].kat=='buku'){j=q;break}if(j<0)break;S.ark.splice(j,1);_bt++}}
+ const A=P-tot();if(A<=0)return bail('Belanja manual dan buku melebihi pagu. Nonaktifkan sebagian buku.');
  const cap=K.neg?20:40,acts=pbdActs();
  let H=Math.max(0,f1k(P*Math.min(+K.honor||0,cap)/100)-manSum(KH)),Bk=Math.max(0,c1k(P*Math.max(10,+K.buku||10)/100)-manSum(KB)),
   Pm=Math.max(0,f1k(P*Math.min(+K.pem||0,20)/100)-manSum(KP)),D=Math.max(0,Math.round(P*(+K.daya||0)/100/12000)*12000-manSum(KO));
@@ -682,7 +684,11 @@ function genRkas(){syncPagu();const K=S.rk,P=+S.pagu||0;if(!P)return toast('Isi 
  const ks=[KN,KG,KA,KD,KT,KM],sw=ks.reduce((a,k)=>a+W[k],0);let left=pool;
  ks.forEach((k,i)=>{const a=i==ks.length-1?left:f1k(pool*W[k]/sw);left-=a;if(a>0)compFill(k,kebPlace(k,a),acts)});
  compFill(KB,Bk,acts);compFill(KP,kebPlace(KP,Pm),acts);compFill(KO,D,acts);
+ /* sebarkan baris rutin ke seluruh standar yang diizinkan Angket Juknis agar 8 standar terbaca */
+ KOM.forEach(k=>{const o=((S.ang&&S.ang[k])||[]).filter((v,i,x)=>x.indexOf(v)==i);if(o.length<2)return;let j=0;S.ark.filter(x=>x.auto&&x.kom==k&&x.kat=='rutin').forEach(x=>{x.std=STD[o[j++%o.length]-1]})});
  const diff=P-tot();save();go('rkas');
+ if(_bt)setTimeout(()=>toast(`${_bt} baris buku impor tidak dimasukkan karena melebihi batas atas buku ${K.bukuMax}% pagu, supaya komponen lain tetap terisi. Naikkan batas di form jika ingin memasukkan lebih banyak buku.`),5200);
+ const _em=KEMP().filter(k=>!manSum(k));if(_em.length)setTimeout(()=>toast(`Perhatian: ${_em.length} komponen belum terisi karena dana habis oleh buku/honor/pemeliharaan. Kurangi buku di Impor Harga Buku atau naikkan pagu.`),2600);
  toast(diff==0?`RKAS tersusun: ${S.ark.length} butir belanja, total ${rp(tot())} = pagu. Periksa harga satuan dengan harga pasar daerah Anda.`:`RKAS tersusun, selisih terhadap pagu ${rp(diff)}. Periksa baris manual.`)}
 function cekRkas(){const P=+S.pagu||0,K=S.rk,cap=K.neg?20:40,sk=c=>manSum(c),pc=v=>P?v/P*100:0,T=tot();
  const over=S.ark.filter(x=>x.batas&&x.harga>x.batas),nokr=S.ark.filter(x=>x.uraian&&!x.kr&&x.kom!=KH);
@@ -692,7 +698,9 @@ function cekRkas(){const P=+S.pagu||0,K=S.rk,cap=K.neg?20:40,sk=c=>manSum(c),pc=
  [`Pemeliharaan sarpras maksimal 20% (saat ini ${fx(pc(sk(KP)))}%)`,pc(sk(KP))<=20+1e-9],
  ['Seluruh harga terisi',S.ark.length>0&&S.ark.every(x=>x.harga>0)],
  [`Harga tidak melebihi batas SBU Kab. Bekasi 2026${over.length?` (${over.length} baris melebihi)`:''}`,!over.length],
- [`Kode rekening terisi (kecuali honor GTK)${nokr.length?` (${nokr.length} baris kosong)`:''}`,!nokr.length]]}
+ [`Kode rekening terisi (kecuali honor GTK)${nokr.length?` (${nokr.length} baris kosong)`:''}`,!nokr.length],
+ (()=>{const em=KEMP().filter(k=>!manSum(k));return [em.length?`Komponen kegiatan terisi: belum ada ${em.join(', ')}. Buku ${fx(pc(sk(KB)))}% dari pagu sehingga sisa dana untuk komponen lain sempit; nonaktifkan sebagian judul di Impor Harga Buku lalu Susun Otomatis lagi`:'Semua komponen kegiatan (pembelajaran, asesmen, administrasi, PPDB, PTK, multimedia) terisi',!em.length]})()]}
+const KEMP=()=>[KG,KA,KD,KN,KT,KM];
 function arkFix(r){if(!r)return;let c=r.idb?catById(String(r.idb).trim()):null;if(c){r.kr=r.kr||c[1];r.nb=c[2];if(!r.sat)r.sat=c[3]}if(r.kom&&!r.std)r.std=stdFor(r.kom)}
 /* ===== katalog barang dan jasa (35.656 butir, tertanam offline) ===== */
 let CATD=null,CATI=null,CATL=null;
@@ -711,7 +719,7 @@ R.rkas=function(){syncPagu();const k=S.rk,P=+S.pagu||0,T=tot(),m=stdSum(),cap=k.
 <form class="card" id="fr"><div class="g3"><label>Jenjang<select name="jenjang">${['TK','SD','SMP'].map(x=>`<option ${x==j?'selected':''}>${x}</option>`).join('')}</select></label>${inp('murid','Jumlah murid',mur||'')}${inp('pagMan','Pagu manual (opsional, Rp)',+k.pagMan||'','placeholder="kosongkan untuk pagu otomatis"')}
 ${inp('tTK','Tarif per murid TK (Rp)',S.tarif.TK)}${inp('tSD','Tarif per murid SD (Rp)',S.tarif.SD)}${inp('tSMP','Tarif per murid SMP (Rp)',S.tarif.SMP)}</div>
 <div class="pgbox">Pagu BOS Reguler yang dipakai: <b>${rp(P)}</b> <small>${+k.pagMan>0?'(pagu manual)':`= ${rp(tr)} × ${mur.toLocaleString('id-ID')} murid ${e(j)}`}</small></div>
-<div class="g3">${inp('honor','Honorarium (% pagu)',k.honor)}${inp('honorN','Jumlah GTK non-ASN penerima honor (orang)',k.honorN||'')}${inp('pem','Pemeliharaan sarpras (% pagu)',k.pem)}${inp('daya','Langganan daya & jasa (% pagu)',k.daya)}${inp('buku','Buku/perpustakaan (% pagu, min 10)',k.buku)}
+<div class="g3">${inp('honor','Honorarium (% pagu)',k.honor)}${inp('honorN','Jumlah GTK non-ASN penerima honor (orang)',k.honorN||'')}${inp('pem','Pemeliharaan sarpras (% pagu)',k.pem)}${inp('daya','Langganan daya & jasa (% pagu)',k.daya)}${inp('buku','Buku/perpustakaan (% pagu, min 10)',k.buku)}${inp('bukuMax','Batas atas buku impor (% pagu)',k.bukuMax)}
 <label>Status sekolah<select name="neg"><option value="1" ${k.neg?'selected':''}>Negeri (honor maks 20%)</option><option value="0" ${k.neg?'':'selected'}>Swasta (honor maks 40%)</option></select></label></div>
 <button class="p">✨ Susun RKAS Otomatis</button> <button type="button" class="g" data-a="xrkas">📥 Export Excel F4 (rumus otomatis)</button> <button type="button" class="g" data-a="xtw">📥 Export Excel per Triwulan</button> <button type="button" class="g" data-a="twgo">🖨️ Lihat/Cetak per Triwulan</button> <small>Baris manual berharga dipertahankan; baris otomatis lama diganti. Tarif per murid dapat diubah bila ketetapan resmi berbeda.</small></form>
 <div class="g2"><div class="card"><b>Pemeriksaan kepatuhan</b>${ch.map(c=>`<div class="ck ${c[1]?'y':''}"><u>${c[1]?'✓':'!'}</u>${c[0]}</div>`).join('')}<p class="sub" style="margin-top:10px">Dasar: Permendikdasmen No. 8/2026 Pasal 42 dan Angket Juknis BOSP 2026: buku min. 10%, pemeliharaan sarpras maks. 20%, honor maks. 20% negeri / 40% swasta. Honor hanya untuk GTK non-ASN ber-NUPTK, tercatat di Dapodik, belum menerima tunjangan profesi, dan ber-SK kepala sekolah. Dana BOSP tidak boleh untuk bahan pangan/MBG.</p></div>
@@ -728,7 +736,7 @@ R.kat=function(){return `<h2>Katalog Barang/Jasa dan Acuan SBU</h2><div class="s
 function postGo(){if(P=='kat'){const q=$('#kq'),f=$('#kf'),run=()=>{$('#kr').innerHTML=katRows(q.value,f.value)};q.oninput=run;f.onchange=run;run()}}
 function frSubmit(fr){const o=Object.fromEntries(new FormData(fr));norm();S.sch.jenjang=o.jenjang||S.sch.jenjang;S.sch.murid=Math.max(0,Math.round(+o.murid||0));
  S.tarif={TK:+o.tTK||S.tarif.TK,SD:+o.tSD||S.tarif.SD,SMP:+o.tSMP||S.tarif.SMP};
- S.rk={honor:+o.honor||0,honorN:Math.max(0,Math.round(+o.honorN||0)),pem:+o.pem||0,daya:+o.daya||0,buku:Math.max(10,+o.buku||10),neg:+o.neg,pagMan:Math.max(0,+o.pagMan||0)};
+ S.rk={honor:+o.honor||0,honorN:Math.max(0,Math.round(+o.honorN||0)),pem:+o.pem||0,daya:+o.daya||0,buku:Math.max(10,+o.buku||10),bukuMax:Math.max(10,+o.bukuMax||30),neg:+o.neg,pagMan:Math.max(0,+o.pagMan||0)};
  genRkas()}
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,d=t.dataset;
  if(a=='ang'){norm();const k=KOM[+d.k],s=+d.s,l=S.ang[k],p=l.indexOf(s);if(p<0)l.push(s);else if(p>0){l.splice(p,1);l.unshift(s)}else if(l.length>1)l.shift();else toast('Setiap komponen wajib punya satu standar utama');save();go()}
