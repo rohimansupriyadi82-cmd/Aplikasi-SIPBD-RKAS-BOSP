@@ -214,6 +214,19 @@ aside nav .gb2 button span svg.ic{width:22px;height:22px}
 @keyframes crg{to{background-position:200% 0}}@keyframes crs{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.25) rotate(90deg);opacity:1}}
 @media(max-width:560px){.cr-n{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.cr-n,.cr-s b,.cr-o span{animation:none}}
+/* perapian tata letak: kartu dashboard tidak terpotong, menu HP menjadi laci geser */
+.d-sc>div,.d-sc>span{min-width:0}.d-sc h4,.d-sc p,.d-sc b{overflow-wrap:anywhere}
+html,body{overflow-x:clip}
+@media(max-width:1500px){.d-sc{padding:12px 10px;gap:9px}.d-sc h4{font-size:14px}}
+@media(max-width:820px){
+ aside{position:fixed;left:0;top:0;bottom:0;width:min(82vw,290px);height:100vh;z-index:30;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto;box-shadow:6px 0 24px #0a2a8066}
+ body.mopen aside{transform:none}
+ body.mopen::after{content:"";position:fixed;inset:0;background:#0a1a4a66;z-index:25}
+ body.nosb aside{display:flex}
+ #nav{display:block}.ng{display:block}.gb2{display:grid}.gh{display:flex}.ng.cl .gb2{display:none}
+ aside nav button{width:100%}
+ body{display:block}#w{width:100%}
+}
 </style></head><body>
 <aside><div class="brand"><i class="bl"><img src="data:image/webp;base64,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" alt="Logo Dinas Pendidikan Kabupaten Bekasi"></i><div><b>SIPBD</b><small>Perencanaan Berbasis Data</small></div></div><nav id="nav"></nav><button class="auto no" data-a="pipe"><span>⚙</span>Susun Otomatis</button><small><i></i>Mode offline - data tersimpan di perangkat</small><div class="cr-s no"><em>✦ Created by</em><b>Rohiman Supriyadi</b></div></aside>
 <div id="w"><header class="hdr"><button class="hm" id="hm" type="button" aria-label="Buka atau tutup menu"><i></i><i></i><i></i></button><span class="hsep"></span><span class="ht"><span id="phi">🏠</span><b id="pgt">Dashboard</b></span><div class="hr2"><span class="d-off"><i>✓</i>Mode Offline</span><span class="hsep"></span><button class="bell" id="bell" type="button" aria-label="Notifikasi"><span id="bi"></span><em id="bn">3</em></button><div class="adm"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="none"/><path d="M6 48Q8 33 24 31Q40 33 42 48Z" fill="#14246b"/><path d="M19 31L24 41L29 31Z" fill="#fff"/><path d="M23 33L24 42L25 33Z" fill="#d3202c"/><circle cx="24" cy="20" r="9" fill="#f2c8a2"/><path d="M15 19Q15 9 24 10Q33 9 33 19Q29 13 24 14Q19 13 15 19Z" fill="#1d1b25"/></svg><b>Admin</b><u></u></div></div></header>
@@ -557,7 +570,7 @@ function sec(k){const h=t=>`<p>${sekHdr()} · Data Rapor ${e(S.th)}</p>`;
  if(k=='analisis')return `<h3>LAPORAN ANALISIS</h3>${h()}`+tb(['Kode','Indikator','Capaian','Skor','Tahun lalu','Perubahan'],S.ind.filter(i=>i.m).map(i=>`<tr><td>${i.k}</td><td>${e(i.n)}</td><td>${e(i.l)}</td><td>${fx(i.s)}</td><td>${fx(i.p)}</td><td>${ds(i.d)}</td></tr>`));
  if(k=='rkas')return `<h3>RKAS 8 STANDAR</h3>${h()}${tbStd()}`;if(k=='rkjm')return `<h3>RKJM</h3>${h()}${tbJm(0)}`;if(k=='rkt')return `<h3>RKT</h3>${h()}${tbKt(0)}`;if(k=='arkas')return `<h3>RANCANGAN ARKAS</h3>${h()}${tbAr(0)}`;
  return `<h3>REKAP BULANAN ARKAS</h3>${h()}`+tb(['Bulan','Jumlah belanja','Total'],BL.map(b=>{const x=S.ark.filter(r=>r.bulan==b||r.bulan=='Tiap bulan');return `<tr><td>${b}</td><td>${x.length}</td><td>${rp(x.reduce((a,r)=>a+(r.bulan==b?r.jml*r.harga:r.jml*r.harga/12),0))}</td></tr>`}))+`<p><b>Total: ${rp(tot())}</b></p>`}
-const NAV=[['Mulai',[['dash','🏠','Dashboard'],['sek','🏫','Sekolah'],['up','☁️','Upload Rapor']]],['Analisis dan Rencana',[['ana','📊','Hasil Analisis'],['ben','✅','Benahi'],['rkjm','🎯','RKJM'],['rkt','📝','RKT (RKJP)']]],['Penganggaran',[['ang','📄','Angket Juknis'],['keb','💬','Analisis Kebutuhan'],['buku','📚','Impor Harga Buku'],['rkas','🧮','RKAS 8 Standar'],['ark','💰','ARKAS'],['kat','🔎','Katalog dan SBU']]],['Keluaran',[['lap','📈','Laporan'],['dok','📁','Dokumen PBD']]],['Sistem',[['bak','💾','Cadangan Data']]]];
+const NAV=[['Mulai',[['dash','🏠','Dashboard'],['sek','🏫','Sekolah'],['up','☁️','Upload Rapor']]],['Analisis dan Rencana',[['ana','📊','Hasil Analisis'],['ben','✅','Benahi'],['rkjm','🎯','RKJM'],['rkt','📝','RKT (RKJP)']]],['Penganggaran',[['ang','📄','Angket Juknis'],['keb','💬','Analisis Kebutuhan'],['rkas','🧮','RKAS 8 Standar'],['ark','💰','ARKAS'],['kat','🔎','Katalog dan SBU'],['buku','📚','Impor Harga Buku']]],['Keluaran',[['lap','📈','Laporan'],['dok','📁','Dokumen PBD']]],['Sistem',[['bak','💾','Cadangan Data']]]];
 let KEEP_=false;function go0(p){if(p)P=p;norm();const bg={ana:S.pri.length,ben:S.ben.length,rkjm:S.rkjm.length,rkt:S.rkt.length,ark:S.ark.length};$('#nav').innerHTML=NAV.map(([g,it])=>`<div class="gt">${g}</div>`+it.map(([k,ic,l])=>`<button data-a="nav" data-k="${k}" class="${P==k?'on':''}"><span>${ICO(ic)}</span>${l}${bg[k]?`<em>${bg[k]}</em>`:''}</button>`).join('')).join('');if(!KEEP_)scrollTo(0,0);$('#v').innerHTML=R[P]();
  const f=$('#f');if(f)f.onchange=async()=>{const x=f.files[0];if(!x)return;try{const w=XLSX.read(await x.arrayBuffer()),d=parse(w,x.name);Object.assign(S,{ind:d.ind,rek:d.rek,rekP:d.rekP,th:d.th||S.th});S.sch.nama=d.nama||S.sch.nama;S.sch.npsn=d.npsn||S.sch.npsn;S.pri=[...new Set(d.rekP.map(r=>r.ik))];save();$('#um').innerHTML=`<span class="msg ok">Berhasil: ${d.ind.length} indikator, ${d.rek.length} rekomendasi keseluruhan, ${d.rekP.length} rekomendasi prioritas. Prioritas awal: ${S.pri.join(', ')||'-'}.</span>`}catch(er){$('#um').innerHTML=`<span class="msg">${e(er.message)}</span>`}};
  const fs=$('#fs');if(fs)fs.onsubmit=ev=>{ev.preventDefault();const o=Object.fromEntries(new FormData(fs));o.murid=Math.max(0,Math.round(+o.murid||0));Object.assign(S.sch,o);syncPagu();save();toast('Tersimpan')};
@@ -1005,12 +1018,12 @@ function biayaKeg(r){if(!S.ark.length)return 0;const key=String(r.keg||'').slice
 function biayaJm(r){const c=code(r.ik),b1=S.rkt.filter(x=>x.biaya=='Ya'&&code(x.ik)==c).reduce((a,x)=>a+biayaKeg(x),0);return[0,1,2,3].map(i=>Math.round(b1*Math.pow(1+INFL,i)/1000)*1000)}
 const nl=s=>e(s).replace(/\n/g,'<br>'),yrL=i=>{const y=+S.th||0;return y?`${y+i-1}/${y+i}`:'tahun '+i};
 function tbJm2(a){return tb(['No','Indikator','Sasaran dan strategi','Kegiatan per tahun','Skor awal → target','Indikator keberhasilan','Penanggung jawab','Perkiraan biaya',...(a?['Aksi']:[])],S.rkjm.map((r,i)=>{const b=biayaJm(r),has=r.sasaran;
- return `<tr><td>${i+1}</td><td>${e(r.ik)}</td><td>${r.prog?`<b>${e(r.prog)}</b><br>`:''}${has?`<small><b>Sasaran:</b> ${e(r.sasaran)}<br><b>Strategi:</b> ${e(r.strat)}</small>`:'<small>(belum dikembangkan)</small>'}</td>
- <td>${has?`<small>${[1,2,3,4].map(y=>`<b>Th ${y} (${yrL(y)}):</b> ${e(r['kgt'+y])}`).join('<br>')}</small>`:''}</td>
- <td><small>Awal ${fx(r.awal)}<br>T1 ${fx(r.t1)}<br>T2 ${fx(r.t2)}<br>T3 ${fx(r.t3)}<br>T4 ${fx(r.t4)}</small></td><td><small>${e(r.ikb)}</small></td><td><small>${e(r.pj)}</small></td>
+ return `<tr><td>${i+1}</td><td>${e(r.ik)}</td><td>${r.prog?`<b>${e(r.prog)}</b><br>`:''}${has?`<small><b>Sasaran:</b> ${nl(r.sasaran)}<br><b>Strategi:</b> ${nl(r.strat)}</small>`:'<small>(belum dikembangkan)</small>'}</td>
+ <td>${has?`<small>${[1,2,3,4].map(y=>`<b>Th ${y} (${yrL(y)}):</b><br>${nl(r['kgt'+y])}`).join('<br>')}</small>`:''}</td>
+ <td><small>Awal ${fx(r.awal)}<br>T1 ${fx(r.t1)}<br>T2 ${fx(r.t2)}<br>T3 ${fx(r.t3)}<br>T4 ${fx(r.t4)}</small></td><td><small>${nl(r.ikb)}</small></td><td><small>${e(r.pj)}</small></td>
  <td><small>${b[0]?b.map((v,y)=>`Th ${y+1}: ${rp(v)}`).join('<br>'):'-'}</small></td>${a?`<td>${acts('rkjm',i)}</td>`:''}</tr>`}))}
 function tbKt2(a){return tb(['No','Identifikasi','Akar masalah','Kegiatan benahi','Langkah pelaksanaan','Waktu','Penanggung jawab','Indikator capaian','Sumber dana','Perkiraan biaya',...(a?['Aksi']:[])],S.rkt.map((r,i)=>{const b=r.biaya=='Ya'?biayaKeg(r):0;
- return `<tr><td>${i+1}</td><td>${e(r.ik)}</td><td>${e(r.akar)}</td><td>${e(r.keg)}</td><td><small>${r.impl?`<i>${e(shr(r.impl,200))}</i><br>`:''}${nl(r.langkah)}</small></td><td><small>${e(r.waktu)}<br>${e(r.jadwal)}</small></td><td><small>${e(r.pjd||r.pj)}</small></td><td><small>${e(r.ikc)}</small></td><td><small>${e(r.sdana||r.sumber)}</small></td><td>${r.biaya!='Ya'?'-':b?rp(b):'<small>belum ada di RKAS</small>'}</td>${a?`<td>${acts('rkt',i)}</td>`:''}</tr>`}))}
+ return `<tr><td>${i+1}</td><td>${e(r.ik)}</td><td>${e(r.akar)}</td><td>${e(r.keg)}</td><td><small>${r.impl?`<i>${e(shr(r.impl,200))}</i><br>`:''}${nl(r.langkah)}</small></td><td><small>${e(r.waktu)}<br>${e(r.jadwal)}</small></td><td><small>${e(r.pjd||r.pj)}</small></td><td><small>${nl(r.ikc)}</small></td><td><small>${e(r.sdana||r.sumber)}</small></td><td>${r.biaya!='Ya'?'-':b?rp(b):'<small>belum ada di RKAS</small>'}</td>${a?`<td>${acts('rkt',i)}</td>`:''}</tr>`}))}
 FS.rkjm.push({k:'sasaran',l:'Sasaran',a:1},{k:'strat',l:'Strategi',a:1},{k:'kgt1',l:'Kegiatan tahun 1',a:1},{k:'kgt2',l:'Kegiatan tahun 2',a:1},{k:'kgt3',l:'Kegiatan tahun 3',a:1},{k:'kgt4',l:'Kegiatan tahun 4',a:1},{k:'ikb',l:'Indikator keberhasilan',a:1},{k:'pj',l:'Penanggung jawab',a:1});
 FS.rkt.push({k:'langkah',l:'Langkah pelaksanaan',a:1},{k:'jadwal',l:'Jadwal per bulan'},{k:'pjd',l:'Penanggung jawab (rinci)',a:1},{k:'ikc',l:'Indikator capaian',a:1},{k:'sdana',l:'Sumber dana'});
 const _aj=autoJm;autoJm=function(){const r=_aj.apply(this,arguments);enrichJm(0);return r};
@@ -1391,8 +1404,334 @@ const _postGoH=postGo;postGo=function(){_postGoH();
  const it=NAV.flatMap(g=>g[1]).find(x=>x[0]==P),t=$('#pgt'),i=$('#phi'),n=$('#bn');
  if(t)t.textContent=it?it[2]:'Dashboard';if(i)i.innerHTML=ICO(it?it[1]:'🏠');
  if(n){const k=dbData().pend;n.textContent=k;n.hidden=!k}};
-$('#bi').innerHTML=ICO('🔔');$('#hm').onclick=()=>document.body.classList.toggle('nosb');
+$('#bi').innerHTML=ICO('🔔');const MOB=()=>matchMedia('(max-width:820px)').matches;$('#hm').onclick=()=>document.body.classList.toggle(MOB()?'mopen':'nosb');
+$('#nav').addEventListener('click',()=>document.body.classList.remove('mopen'));document.addEventListener('click',ev=>{if(ev.target===document.body)document.body.classList.remove('mopen')});
 $('#bell').onclick=()=>{const k=dbData().pend;toast(k?k+' langkah perencanaan belum selesai':'Semua langkah perencanaan sudah selesai')};
+
+/* ===== SIPBD CERDAS: narasi otomatis, keterlacakan, validator anggaran, saran harga, simulasi pagu, saran AI ===== */
+(function(){
+const cz=()=>(S.cz=S.cz||{});
+const CZ={sim:{mode:'pagu',pct:100},iss:[],sug:[],aiOut:''};
+const nz=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const STOPW=new Set(['untuk','dan','yang','dengan','pada','dari','atau','per','ke','di','the']);
+const tok=s=>nz(s).split(' ').filter(w=>w.length>=3&&!STOPW.has(w));
+const cut=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim().replace(/[.\s]+$/,'');return s.length>n?s.slice(0,n-1).replace(/[\s,;:.]+\S*$/,'')+'…':s};
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
+const stdName=k=>STD[(stdOf(k)||3)-1]||'';
+const rich=s=>e(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const narHtml=t=>`<div class="czn">${String(t||'').split(/\n\n+/).map(b=>/^## /.test(b)?`<h4 style="margin:16px 0 4px">${e(b.slice(3))}</h4>`:`<p style="text-align:justify">${rich(b)}</p>`).join('')}</div>`;
+function copyTxt(t){const ok=()=>toast('Teks disalin');try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,()=>fb())}else fb()}catch(x){fb()}
+ function fb(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){toast('Gagal menyalin. Blok teks lalu salin manual.')}a.remove()}}
+
+/* ---------- 1. NARASI OTOMATIS ---------- */
+const lv={Baik:'berada pada kategori Baik',Sedang:'berada pada kategori Sedang',Kurang:'berada pada kategori Kurang'};
+const dtx=d=>d==null?'data tahun lalu tidak tersedia':d<0?'turun '+fx(Math.abs(d))+' poin dibanding tahun lalu':d>0?'naik '+fx(d)+' poin dibanding tahun lalu':'tidak berubah dari tahun lalu';
+function narasi(){
+ const m=main();if(!m.length)return '';
+ const sc=S.sch,sek=sc.nama||'satuan pendidikan',th=S.th||new Date().getFullYear(),out=[];
+ const cnt={Baik:0,Sedang:0,Kurang:0};m.forEach(i=>{if(cnt[i.l]!=null)cnt[i.l]++});
+ out.push('## Latar Belakang dan Gambaran Umum');
+ out.push(`${sek}${sc.jenjang?' ('+sc.jenjang+')':''}${sc.kota?' di '+sc.kota:''} menyusun perencanaan berbasis data berdasarkan Rapor Pendidikan ${th} melalui siklus Identifikasi, Refleksi, dan Benahi. Hasil rapor dipakai untuk menentukan prioritas pembenahan mutu layanan, yang kemudian diterjemahkan menjadi program jangka menengah, kegiatan tahunan, dan anggaran sekolah.`);
+ out.push('## Ringkasan Eksekutif');
+ const ds=m.filter(i=>i.d!=null),down=[...ds].sort((a,b)=>a.d-b.d)[0],up=[...ds].sort((a,b)=>b.d-a.d)[0],best=[...m].sort((a,b)=>nsk(b)-nsk(a))[0];
+ let p=`Dari ${m.length} indikator utama Rapor Pendidikan ${th}, ${cnt.Baik} berkategori Baik, ${cnt.Sedang} Sedang, dan ${cnt.Kurang} Kurang.`;
+ if(best&&nsk(best)>0)p+=` Capaian tertinggi ada pada ${best.k} ${best.n} (skor ${fx(best.s)}).`;
+ if(down&&down.d<0)p+=` Penurunan terbesar terjadi pada ${down.k} ${down.n} (${dtx(down.d)}).`;
+ if(up&&up.d>0)p+=` Peningkatan terbesar terjadi pada ${up.k} ${up.n} (${dtx(up.d)}).`;
+ out.push(p);
+ const pr=S.pri.map(k=>S.ind.find(i=>i.k==k)).filter(Boolean);
+ if(pr.length)out.push(`Berdasarkan tingkat urgensi (skor rendah, tren menurun, dan kategori capaian), ditetapkan ${pr.length} prioritas benahi: `+lst(pr.map(i=>`${i.k} ${i.n} (skor ${fx(i.s)}${i.l&&i.l!='-'?', '+i.l.toLowerCase():''}${i.d!=null?', '+dtx(i.d).replace(' dibanding tahun lalu',''):''})`))+'.');
+ const T=tot(),pg=+S.pagu||0,parts=[];
+ if(S.ben.length)parts.push(`${S.ben.length} kegiatan benahi`);if(S.rkjm.length)parts.push(`${S.rkjm.length} program RKJM empat tahun`);if(S.rkt.length)parts.push(`${S.rkt.length} kegiatan RKT`);
+ if(parts.length||T){let q=parts.length?'Prioritas tersebut dituangkan ke dalam '+lst(parts)+'.':'';if(T)q+=`${q?' ':''}Rencana belanja yang telah disusun dalam RKAS berjumlah ${rp(T)}${pg?` (${fx(T/pg*100)}% dari pagu BOS ${rp(pg)})`:''}.`;out.push(q)}
+ if(pr.length){out.push('## Refleksi, Akar Masalah, dan Rencana Benahi');
+  pr.forEach(i=>{const b=S.ben.filter(x=>code(x.ik)==i.k),rj=S.rkjm.find(x=>code(x.ik)==i.k);
+   const ak=[...new Set(b.map(x=>cut(x.akar,200)).filter(Boolean))],kg=[...new Set(b.map(x=>cut(x.keg,200)).filter(Boolean))];
+   let t=`**${i.k} ${i.n}** ${lv[i.l]||'belum memiliki kategori capaian'} dengan skor ${fx(i.s)}, ${dtx(i.d)}.`;
+   t+=(i.l=='Kurang'?' Capaian ini perlu penguatan segera':i.l=='Sedang'?' Capaian ini perlu ditingkatkan':' Capaian ini perlu dipertahankan')+` pada ${stdName(i.k)}.`;
+   if(ak.length)t+=` Akar masalah yang teridentifikasi: ${lst(ak)}.`;
+   if(kg.length)t+=` Kegiatan benahi: ${lst(kg)}.`;
+   if(rj&&rj.awal!=null&&rj.t4!=null)t+=` Target RKJM: skor ${fx(rj.awal)} menjadi ${fx(rj.t4)} pada tahun keempat.`;
+   out.push(t)})}
+ return out.join('\n\n')}
+const narCur=()=>cz().nar!=null?cz().nar:narasi();
+function vNar(){
+ if(!S.ind.length)return '<div class="msg">Unggah Rapor Pendidikan terlebih dahulu (menu Upload Rapor). Narasi disusun dari skor, tren, akar masalah, dan rencana Anda.</div>';
+ const t=narCur(),own=cz().nar!=null;
+ return `<div class="card"><div class="top"><div><h3>Narasi Analisis Otomatis</h3><div class="sub">${own?'Memakai teks yang Anda simpan.':'Disusun otomatis dari data; berubah mengikuti data terbaru.'} Awali baris judul dengan <b>##</b>, tebalkan dengan <b>**teks**</b>.</div></div>
+ <div><button class="p" data-a="czgen">✨ Susun ulang dari data</button> <button class="g" data-a="czcopy" data-w="nar">📋 Salin</button>${own?' <button class="g" data-a="czreset">↺ Kembali ke otomatis</button>':''}</div></div>
+ <label style="display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:600"><input type="checkbox" style="width:auto" data-cz="narDok" ${cz().narDok!==false?'checked':''}> Sisipkan narasi ini ke Dokumen PBD (sebelum BAB II)</label>
+ <textarea id="czna" rows="14" style="margin-top:10px">${e(t)}</textarea><div class="r"><button class="p" data-a="czsave">💾 Simpan suntingan</button></div></div>
+ <div class="card"><h3>Pratinjau</h3>${narHtml(t)}</div>`}
+
+/* ---------- 2. KETERLACAKAN & KESIAPAN ---------- */
+const link=(a,x)=>{const k1=nz(a.keg),k2=nz(String(x.keg||'').slice(0,140));return !!k2&&(k1==k2||(k1.length>20&&(k2.startsWith(k1)||k1.startsWith(k2))))||(a.kat=='PBD'&&a.kom&&a.kom==kompOf(x.keg+' '+x.ik)&&a.harga>0)};
+function chain(){const ks=S.pri.length?S.pri:[...new Set(S.ben.map(b=>code(b.ik)).filter(Boolean))];
+ return ks.map(k=>{const ben=S.ben.filter(b=>code(b.ik)==k),rj=S.rkjm.filter(r=>code(r.ik)==k),kt=S.rkt.filter(x=>code(x.ik)==k),kb=kt.filter(x=>x.biaya=='Ya');
+  const lk=x=>S.ark.filter(a=>link(a,x)),s=[ben.length>0,rj.length>0,kt.length>0,kt.length>0&&kb.every(x=>lk(x).length>0),kt.length>0&&kb.every(x=>lk(x).some(a=>a.harga>0))];
+  const miss=[];if(!s[0])miss.push('belum ada kegiatan Benahi');if(!s[1])miss.push('belum ada program RKJM');if(!s[2])miss.push('belum ada kegiatan RKT');
+  const nl=kb.filter(x=>!lk(x).length).length,np=kb.filter(x=>lk(x).length&&!lk(x).some(a=>a.harga>0)).length;
+  if(s[2]&&nl)miss.push(nl+' kegiatan berbiaya belum ada di ARKAS');if(s[2]&&np)miss.push(np+' kegiatan di ARKAS belum berharga');
+  return{k,n:nm(k),s,done:s.filter(Boolean).length,note:miss.length?miss.join('; '):'Seluruh rantai tersambung'}})}
+function fixChain(only){let n=0;const ks=only?[only]:(S.pri.length?S.pri:[...new Set(S.ben.map(b=>code(b.ik)))]);
+ ks.forEach(k=>{if(!k||S.ben.some(b=>code(b.ik)==k))return;let r=S.rekP.filter(x=>x.ik==k);if(!r.length)r=S.rek.filter(x=>x.ik==k).slice(0,2);n+=addBen(r)});
+ const j0=S.rkjm.length;autoJm();n+=S.rkjm.length-j0;n+=autoRkt();
+ S.rkt.filter(x=>x.biaya=='Ya'&&x.keg&&(!only||code(x.ik)==only)).forEach(x=>{if(!S.ark.some(a=>link(a,x))){S.ark.push({std:'',kom:'',keg:x.keg,uraian:String(x.keg).slice(0,140),bulan:'Januari',jml:1,sat:'Paket',harga:0,sd:'BOS Reguler'});n++}});
+ return n}
+function ready(){const sc=S.sch,it=[],ad=(n,w,f,h)=>it.push({n,w,f:Math.max(0,Math.min(1,f)),h});
+ const pg=+syncPagu()||0,T=tot(),ch=chain(),ck=S.ark.length?cekRkas():[];
+ ad('Profil sekolah lengkap',1,[sc.nama,sc.npsn,sc.alamat,sc.kota,sc.kepsek,sc.nip,+sc.murid>0].filter(Boolean).length/7,'Lengkapi profil di menu Sekolah');
+ ad('Rapor Pendidikan diunggah',1,S.ind.length?1:0,'Unggah file rapor di menu Upload Rapor');
+ ad('Prioritas benahi ditetapkan',1,S.pri.length?1:0,'Klik "Prioritas otomatis" di Hasil Analisis');
+ ad('Rantai Benahi → RKJM → RKT → ARKAS tersambung',4,ch.length?avg(ch.map(r=>r.done/5)):0,'Buka tab Keterlacakan lalu klik Perbaiki otomatis');
+ ad('Semua belanja ARKAS berharga',2,S.ark.length?S.ark.filter(x=>x.harga>0).length/S.ark.length:0,'Isi harga memakai tab Saran Harga');
+ ad('Pagu BOS terisi',1,pg>0?1:0,'Isi jenjang dan jumlah murid di menu RKAS');
+ ad('Total RKAS sama dengan pagu',2,pg>0&&T>0?(Math.abs(T-pg)<1?1:T>pg?0:T/pg*.8):0,'Susun RKAS otomatis atau sesuaikan belanja');
+ ad('Kepatuhan Juknis dan batas SBU',2,ck.length?ck.filter(x=>x[1]).length/ck.length:0,'Lihat tab Validator Anggaran');
+ const sw=it.reduce((a,x)=>a+x.w,0),sc2=Math.round(it.reduce((a,x)=>a+x.w*x.f,0)/sw*100);
+ return{score:sc2,items:it,hints:it.filter(x=>x.f<1).sort((a,b)=>b.w*(1-b.f)-a.w*(1-a.f)).slice(0,3)}}
+function vLtk(){
+ if(!S.ind.length)return '<div class="msg">Unggah Rapor Pendidikan terlebih dahulu.</div>';
+ if(!S.pri.length&&!S.ben.length)return '<div class="msg">Belum ada prioritas. <button class="p t" data-a="czpri">✨ Tetapkan prioritas otomatis</button></div>';
+ const ch=chain(),rd=ready();
+ return `<div class="card"><div class="top"><div><h3>Rantai Perencanaan per Prioritas</h3><div class="sub">Indikator → Benahi → RKJM → RKT → ARKAS (berharga). Kolom bertanda ✗ adalah mata rantai yang putus.</div></div><div><button class="p" data-a="czfixall">🔧 Perbaiki otomatis semua</button></div></div>
+ ${tb(['Indikator prioritas','Benahi','RKJM','RKT','ARKAS','Berharga','Aksi'],ch.map(r=>`<tr class="czt"><td><b>${e(r.k)}</b> ${e(r.n)}<br><small>${e(r.note)}</small></td>${r.s.map(x=>`<td class="${x?'y':'n'}">${x?'✓':'✗'}</td>`).join('')}<td>${r.done<5?`<button class="p t" data-a="czfix1" data-k="${e(r.k)}">Perbaiki</button>`:'<span class="b Baik">Lengkap</span>'}</td></tr>`))}
+ <p class="sub" style="margin-top:8px">Perbaikan otomatis hanya <b>menambah</b> yang kurang (tidak menimpa isian Anda). Baris ARKAS baru berharga Rp0; isi harganya lewat tab Saran Harga.</p></div>
+ <div class="card"><h3>Skor Kesiapan Dokumen: ${rd.score}%</h3>${rd.items.map(x=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${x.f>=1?'✅':'⬜'} ${e(x.n)}</span><b>${Math.round(x.f*100)}%</b></div><div class="pb"><i style="width:${Math.round(x.f*100)}%"></i></div>${x.f<1?`<small style="color:#7a5600">${e(x.h)}</small>`:''}</div>`).join('')}</div>`}
+
+/* ---------- 4. SARAN HARGA ---------- */
+function learn(){const m=cz().harga=cz().harga||{};let ch=0;
+ S.ark.forEach(r=>{if(r.auto||!(+r.harga>0)||!r.uraian)return;const k=nz(r.uraian),o=m[k];if(!k||(o&&o.h==r.harga&&o.sat==r.sat))return;m[k]={u:cut(r.uraian,120),h:+r.harga,sat:r.sat||'',idb:r.idb||'',kr:r.kr||'',nb:r.nb||'',t:Date.now()};ch=1});
+ const ks=Object.keys(m);if(ks.length>400){ks.sort((a,b)=>m[a].t-m[b].t).slice(0,ks.length-400).forEach(k=>delete m[k]);ch=1}
+ if(ch)save()}
+function similarOwn(q,n){const a=new Set(tok(q));if(!a.size)return[];const pool=[...Object.values(cz().harga||{}),...S.ark.filter(x=>+x.harga>0&&x.uraian).map(x=>({u:x.uraian,h:+x.harga,sat:x.sat,idb:x.idb,kr:x.kr,nb:x.nb}))],seen=new Set(),out=[];
+ pool.forEach(p=>{const k=nz(p.u)+'|'+p.h;if(seen.has(k))return;seen.add(k);const b=new Set(tok(p.u));let i=0;a.forEach(w=>{if(b.has(w))i++});const sc=i/(a.size+b.size-i||1);if(sc>0)out.push({...p,score:sc})});
+ return out.sort((x,y)=>y.score-x.score).slice(0,n)}
+function catMatch(q,n){catLoad();const t=tok(q);if(!t.length)return[];const need=Math.max(1,Math.ceil(t.length*.6)),out=[];
+ for(let i=0;i<CATL.length;i++){const s=CATL[i];let h=0;for(const w of t)if(s.includes(w))h++;if(h<need)continue;const x=CATD.r[i];out.push({x,score:h/t.length-Math.min(.25,x[2].length/800)+(nz(x[2]).startsWith(t[0])?.05:0)})}
+ return out.sort((a,b)=>b.score-a.score).slice(0,n)}
+function hargaSug(r){const u=r.uraian||r.keg;if(!u)return null;const m=(cz().harga||{})[nz(u)];
+ if(m&&m.h>0)return{h:m.h,sat:m.sat,src:'pernah Anda pakai'};
+ const o=S.ark.find(x=>x!==r&&x.harga>0&&nz(x.uraian)==nz(u));if(o)return{h:o.harga,sat:o.sat,src:'baris sama di ARKAS'};
+ const sm=similarOwn(u,1)[0];if(sm&&sm.score>=.75)return{h:sm.h,sat:sm.sat,src:'serupa: '+cut(sm.u,30)};
+ if(r.batas>0)return{h:r.batas,sat:r.sat,src:'batas maksimum SBU'};return null}
+function suggest(q){CZ.sug=[];if(tok(q).length==0)return[];
+ similarOwn(q,4).forEach(p=>CZ.sug.push({u:p.u,h:p.h,sat:p.sat,idb:p.idb,kr:p.kr,nb:p.nb,src:'Riwayat Anda'}));
+ catMatch(q,6).forEach(c=>CZ.sug.push({u:c.x[2],h:0,sat:c.x[3],idb:c.x[0],kr:c.x[1],nb:c.x[2],src:'Katalog'}));return CZ.sug}
+const sugHtml=()=>CZ.sug.length?CZ.sug.map((s,i)=>`<button type="button" data-a="czpk" data-i="${i}"><b>${e(cut(s.u,90))}</b><br><small>${e(s.src)} · ${s.h?rp(s.h):'harga belum ada'} / ${e(s.sat||'-')}${s.kr?' · '+e(s.kr):''}</small></button>`).join(''):'<div style="padding:8px 10px;font-size:12px;color:#777">Tidak ada saran. Coba kata kunci lain.</div>';
+function vHar(){const z=S.ark.filter(x=>!(+x.harga>0)).length;
+ return `<div class="card"><h3>Saran Harga dan Barang Otomatis</h3><div class="sub">Ketik nama barang/jasa. Aplikasi mencocokkan dengan riwayat harga Anda dan katalog 35.656 butir (ID barang, kode rekening, satuan). Harga yang Anda pakai akan diingat untuk berikutnya.</div>
+ <input id="czq" placeholder="mis. kertas hvs a4, tinta printer, konsumsi rapat" autocomplete="off"><div id="czqr" class="czsg" style="margin-top:8px;display:none"></div>
+ <p class="sub" style="margin-top:10px">Saran harga juga muncul otomatis saat Anda mengetik <b>Uraian</b> di formulir ARKAS (Tambah belanja/Ubah). Tersimpan ${Object.keys(cz().harga||{}).length} riwayat harga. Baris ARKAS berharga Rp0: <b>${z}</b>${z?' (lihat tab Validator untuk isi satu klik)':''}.</p></div>`}
+
+/* ---------- 3. VALIDATOR ANGGARAN ---------- */
+function issues(){const L=[],A=S.ark,pg=+S.pagu||0;
+ const add=(sev,tx,fix,lab,man)=>L.push({sev,tx,fix,lab,man});
+ A.forEach((r,i)=>{const nmx=`#${i+1} ${cut(r.uraian||r.keg||'(tanpa uraian)',70)}`;
+  if(!(+r.harga>0)){const s=hargaSug(r);add(2,`Harga Rp0: ${nmx}`,s?()=>{r.harga=s.h;if(!r.sat&&s.sat)r.sat=s.sat}:null,s?`Isi ${rp(s.h)} (${s.src})`:'')}
+  else{if(r.batas&&r.harga>r.batas)add(3,`Harga ${rp(r.harga)} melebihi batas SBU ${rp(r.batas)}: ${nmx}`,()=>{r.harga=r.batas},'Turunkan ke batas SBU');
+   else{const m=(cz().harga||{})[nz(r.uraian)];if(m&&!r.auto&&m.h>0&&(r.harga>m.h*3||r.harga<m.h/3))add(1,`Harga ${rp(r.harga)} jauh berbeda dari yang pernah Anda pakai (${rp(m.h)}): ${nmx}`,()=>{r.harga=m.h},'Pakai harga riwayat')}}
+  if(!(+r.jml>0))add(3,`Jumlah tidak valid: ${nmx}`,()=>{r.jml=1},'Set jumlah 1');
+  const sat=String(r.sat||'').trim(),c=r.idb?catById(String(r.idb).trim()):null;
+  if(!sat||/^\d+$/.test(sat))add(1,`Satuan tidak wajar: ${nmx}`,()=>{r.sat=c?c[3]:'Paket'},c?`Pakai "${c[3]}"`:'Pakai "Paket"');
+  else if(c&&!r.auto&&c[3]&&nz(c[3])!=nz(sat))add(1,`Satuan "${sat}" berbeda dari katalog "${c[3]}": ${nmx}`,()=>{r.sat=c[3]},`Samakan dengan katalog`);
+  if(r.uraian&&!r.kr&&r.kom!=KH){const mm=catMatch(r.uraian,1)[0],ok=mm&&mm.score>=.7;add(1,`Kode rekening kosong: ${nmx}`,ok?()=>{r.idb=mm.x[0];r.kr=mm.x[1];r.nb=mm.x[2];if(!r.sat)r.sat=mm.x[3]}:null,ok?`Pakai katalog: ${cut(mm.x[2],40)}`:'')}});
+ const seen=new Map();A.forEach((r,i)=>{if(!r.uraian)return;const k=nz(r.uraian)+'|'+r.bulan+'|'+nz(r.kom);if(seen.has(k)){const j=seen.get(k),o=A[j];add(2,`Belanja ganda (#${j+1} dan #${i+1}): ${cut(r.uraian,60)}`,+o.harga==+r.harga?()=>{o.jml=(+o.jml||0)+(+r.jml||0);r.__del=1}:null,'Gabungkan jumlah')}else seen.set(k,i)});
+ S.rkt.filter(x=>x.biaya=='Ya'&&x.keg).forEach(x=>{if(!A.some(a=>link(a,x)))add(2,`Kegiatan RKT berbiaya belum ada di ARKAS: ${cut(x.keg,80)}`,()=>{A.push({std:'',kom:'',keg:x.keg,uraian:String(x.keg).slice(0,140),bulan:'Januari',jml:1,sat:'Paket',harga:0,sd:'BOS Reguler'})},'Tambah baris ARKAS')});
+ if(A.length)cekRkas().forEach((c,i)=>{if(!c[1]&&i!=4&&i!=5&&i!=6)add(3,'Juknis: '+c[0],i==0&&pg>0?()=>{genRkas()}:null,'Susun RKAS otomatis',true)});
+ if(pg&&tot()>pg)add(3,`Total RKAS ${rp(tot())} melebihi pagu ${rp(pg)}`,null,'');
+ return L.sort((a,b)=>b.sev-a.sev)}
+function runFix(f){f();S.ark=S.ark.filter(x=>!x.__del);save()}
+function vVal(){
+ if(!S.ark.length&&!S.rkt.length)return '<div class="msg">Belum ada data ARKAS/RKT untuk diperiksa. Susun RKAS terlebih dahulu.</div>';
+ const L=CZ.iss=issues(),n=s=>L.filter(x=>x.sev==s).length,fx1=L.filter(x=>x.fix&&!x.man).length,sv=['','Rendah','Sedang','Tinggi'];
+ return `<div class="card"><div class="top"><div><h3>Validator Anggaran</h3><div class="sub">Harga Rp0, melebihi SBU, belanja ganda, satuan janggal, kode rekening kosong, kegiatan tanpa belanja, dan batas Juknis.</div></div><div>${fx1?`<button class="p" data-a="czvall">🔧 Perbaiki ${fx1} yang aman</button>`:''}</div></div>
+ <div class="g3"><div class="card"><small>Tinggi</small><h2 style="color:#a31515">${n(3)}</h2></div><div class="card"><small>Sedang</small><h2 style="color:#7a5600">${n(2)}</h2></div><div class="card"><small>Rendah</small><h2 style="color:#4a3ba8">${n(1)}</h2></div></div>
+ ${L.length?tb(['Tingkat','Temuan','Saran perbaikan'],L.slice(0,200).map((x,i)=>`<tr><td><span class="czs s${x.sev}">${sv[x.sev]}</span></td><td>${e(x.tx)}</td><td>${x.fix?`<button class="p t" data-a="czvfix" data-i="${i}">${e(x.lab||'Perbaiki')}</button>`:(x.lab&&x.man?'<small>Ubah di menu RKAS</small>':'<small>Perbaiki manual di ARKAS</small>')}</td></tr>`))+(L.length>200?`<p class="sub">200 dari ${L.length} temuan ditampilkan; perbaiki dahulu yang teratas.</p>`:''):'<div class="msg ok">✅ Tidak ada temuan. Anggaran Anda lolos semua pemeriksaan.</div>'}</div>`}
+
+/* ---------- 5. SIMULASI PAGU ---------- */
+function simAlloc(P){const K=S.rk,cap=K.neg?20:40,o={};
+ o[KH]=Math.round(P*Math.min(+K.honor||0,cap)/100);o[KB]=Math.round(P*Math.max(10,+K.buku||10)/100);o[KP]=Math.round(P*Math.min(+K.pem||0,20)/100);o[KO]=Math.round(P*(+K.daya||0)/100);
+ const rest=Math.max(0,P-o[KH]-o[KB]-o[KP]-o[KO]),W={[KN]:3,[KG]:30,[KA]:11,[KD]:13,[KT]:12,[KM]:8},sw=Object.values(W).reduce((a,b)=>a+b,0);
+ Object.keys(W).forEach(k=>o[k]=Math.round(rest*W[k]/sw));return o}
+function simRes(){const cur=+syncPagu()||0;
+ if(!cur)return '<div class="msg">Isi jenjang dan jumlah murid (atau pagu manual) di menu RKAS 8 Standar agar simulasi bisa dihitung.</div>';
+ const pct=CZ.sim.pct,P1=Math.round(cur*pct/100),A1=simAlloc(P1),A0=S.ark.length?null:simAlloc(cur),K=S.rk,mur=+S.sch.murid||0,kl=[KN,KB,KG,KA,KD,KT,KO,KP,KM,KH],now=k=>S.ark.length?manSum(k):A0[k];
+ const m0={},m1={};kl.forEach(k=>{const s=stdFor(k);m0[s]=(m0[s]||0)+now(k);m1[s]=(m1[s]||0)+A1[k]});
+ const dl=v=>v==0?'-':(v>0?'+':'−')+rp(Math.abs(v)),hn=+K.honorN>0?Math.round(K.honorN):0;
+ const note=[];note.push(`Pagu simulasi <b>${rp(P1)}</b> (${pct>=100?'+':'−'}${Math.abs(pct-100)}% = ${dl(P1-cur)}).`);
+ if(CZ.sim.mode=='murid'&&mur)note.push(`Setara sekitar <b>${Math.round(mur*pct/100)}</b> murid (saat ini ${mur}).`);
+ if(hn)note.push(`Honor per orang per bulan: ${rp(A1[KH]/hn/12)} (saat ini ${rp((S.ark.length?manSum(KH):A0[KH])/hn/12)}).`);
+ note.push(`Batas Juknis pada pagu simulasi: buku minimal ${rp(A1[KB])}, pemeliharaan maksimal ${rp(P1*.2)}, honor maksimal ${rp(P1*(K.neg?.2:.4))}.`);
+ if(pct<90)note.push('<b>Pagu turun cukup besar:</b> kegiatan non-prioritas perlu dikurangi lebih dahulu; pertahankan komponen yang wajib (buku, daya & jasa).');
+ const row=(l,a,b)=>`<tr><td>${e(l)}</td><td>${rp(a)}</td><td>${rp(b)}</td><td style="color:${b<a?'#b00020':b>a?'#0a6b30':'#777'}">${dl(b-a)}</td><td style="width:22%"><div class="pb"><i style="width:${P1?Math.min(100,b/P1*100*3):0}%"></i></div></td></tr>`;
+ return `<div class="ins g">${note.join('<br>')}</div>`+
+ `<div class="g2"><div class="card"><h3>Per komponen BOSP</h3>${tb(['Komponen','Saat ini','Simulasi','Selisih','Porsi'],kl.map(k=>row(k,now(k),A1[k])))}</div>
+ <div class="card"><h3>Per 8 Standar</h3>${tb(['Standar','Saat ini','Simulasi','Selisih','Porsi'],STD.map(s=>row(s,m0[s]||0,m1[s]||0)))}</div></div>
+ <p class="sub">${S.ark.length?'"Saat ini" memakai isi RKAS Anda.':'RKAS belum disusun; "Saat ini" memakai perkiraan alokasi pada pagu sekarang.'} Alokasi simulasi mengikuti aturan penyusunan otomatis (persentase tetap dan bobot komponen), tanpa dorongan kegiatan PBD.</p>
+ <button class="p" data-a="czapply">✅ Terapkan ke pagu (${rp(P1)})</button> <small>Hanya mengubah pagu/jumlah murid; RKAS tidak disusun ulang sampai Anda klik Susun RKAS Otomatis.</small>`}
+function vSim(){const pct=CZ.sim.pct,md=CZ.sim.mode;
+ return `<div class="card"><h3>Simulasi "Bagaimana Jika" Pagu</h3><div class="sub">Geser untuk melihat dampak perubahan pagu atau jumlah murid pada tiap komponen dan standar.</div>
+ <div class="tabs" style="margin:8px 0"><button class="${md=='pagu'?'on':''}" data-a="czmode" data-m="pagu">Ubah pagu</button><button class="${md=='murid'?'on':''}" data-a="czmode" data-m="murid">Ubah jumlah murid</button></div>
+ <label>Perubahan: <b id="czsv">${pct}%</b> dari ${md=='murid'?'jumlah murid':'pagu'} saat ini<input type="range" id="czsl" min="50" max="150" step="1" value="${pct}"></label>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px">${[70,80,90,100,110,120].map(v=>`<button class="g t" data-a="czpct" data-v="${v}">${v}%</button>`).join('')}</div>
+ <div id="czsr">${simRes()}</div></div>`}
+
+/* ---------- 6. SARAN AI (opsional) ---------- */
+function aiPrompt(){const m=main(),pr=S.pri.map(k=>S.ind.find(i=>i.k==k)).filter(Boolean),rows=pr.length?pr:[...m].sort((a,b)=>urg(b)-urg(a)).slice(0,5);
+ const ln=rows.map(i=>{const r=S.rekP.concat(S.rek).filter(x=>x.ik==i.k).slice(0,2).map(x=>cut(x.ak,160)).join(' | ');return `- ${i.k} ${i.n}: skor ${fx(i.s)}, kategori ${i.l}, perubahan ${i.d==null?'tidak tersedia':fx(i.d)}${r?'; akar masalah awal: '+r:''}`});
+ return `Anda konsultan perencanaan berbasis data (Rapor Pendidikan Indonesia) untuk satuan pendidikan jenjang ${S.sch.jenjang||'SD'}. Berikut indikator prioritas (tanpa identitas sekolah):\n${ln.join('\n')}\n\nUntuk setiap indikator berikan: (1) rumusan akar masalah yang konkret, (2) 2-3 kegiatan benahi yang realistis dibiayai dana BOSP, (3) indikator keberhasilan yang terukur. Gunakan bahasa Indonesia ringkas yang siap dipakai di dokumen perencanaan.`}
+const WORKER=`export default {
+  async fetch(req, env) {
+    const cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS'};
+    if (req.method === 'OPTIONS') return new Response(null, {headers: cors});
+    const {prompt} = await req.json();
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_KEY, 'anthropic-version': '2023-06-01'},
+      body: JSON.stringify({model: 'claude-sonnet-5-5', max_tokens: 1200, messages: [{role: 'user', content: String(prompt).slice(0, 6000)}]})
+    });
+    const d = await r.json();
+    return new Response(JSON.stringify({text: (d.content || []).map(c => c.text || '').join('')}), {headers: {...cors, 'content-type': 'application/json'}});
+  }
+}`;
+function vAi(){if(!S.ind.length)return '<div class="msg">Unggah Rapor Pendidikan terlebih dahulu.</div>';const url=cz().aiUrl||'';
+ return `<div class="card"><h3>Saran AI (opsional, butuh internet)</h3><div class="sub">Aplikasi tetap offline-first. Tombol ini hanya mengirim <b>ringkasan indikator tanpa identitas sekolah</b> (tanpa nama, NPSN, alamat, atau nama pejabat). Periksa isi yang dikirim di bawah ini.</div>
+ <label>Teks yang akan dikirim<textarea id="czpr" rows="9" readonly>${e(aiPrompt())}</textarea></label>
+ <div class="r" style="justify-content:flex-start"><button class="g" data-a="czprompt">📋 Salin prompt (tempel ke AI mana pun)</button> <button class="p" data-a="czai">🤖 Kirim ke AI lewat proxy</button></div>
+ <label>Alamat proxy AI (Cloudflare Worker / sejenisnya)<input id="czurl" placeholder="https://nama-worker.akun.workers.dev" value="${e(url)}"></label>
+ <div class="msg">🔐 <b>Jangan menaruh API key di file HTML ini</b>: siapa pun yang membuka file dapat membacanya. Simpan key di proxy (sebagai secret), dan aplikasi hanya memanggil alamat proxy. Tanpa proxy, pakai tombol <b>Salin prompt</b> lalu tempel ke chat AI Anda.</div>
+ <details><summary><b>Contoh kode proxy (Cloudflare Worker)</b></summary><pre style="white-space:pre-wrap;font-size:11px;background:#f6f4ff;padding:10px;border-radius:10px;overflow:auto">${e(WORKER)}</pre><small>Simpan key sebagai secret <b>ANTHROPIC_KEY</b>. Ganti "*" pada Access-Control-Allow-Origin dengan alamat situs Anda agar kuota tidak dipakai orang lain, dan sesuaikan nama model dengan yang tersedia di akun Anda.</small></details></div>
+ <div class="card"><h3>Hasil AI</h3><textarea id="czout" rows="10" placeholder="Hasil dari AI muncul di sini. Periksa dan sunting sebelum dipakai.">${e(CZ.aiOut)}</textarea><div class="r" style="justify-content:flex-start"><button class="g" data-a="czcopy" data-w="out">📋 Salin</button> <button class="g" data-a="czaiadd">➕ Tambahkan ke Narasi</button></div></div>`}
+
+/* ---------- HALAMAN ---------- */
+R.cer=function(){const t=T.cz||'nar',rd=ready(),tabs=[['nar','📝 Narasi Otomatis'],['ltk','🔗 Keterlacakan'],['val','🛡️ Validator Anggaran'],['har','🏷️ Saran Harga'],['sim','🎚️ Simulasi Pagu'],['ai','🤖 Saran AI']];
+ const body={nar:vNar,ltk:vLtk,val:vVal,har:vHar,sim:vSim,ai:vAi}[t]||vNar;
+ return `<div class="czh"><div class="czr" style="--v:${rd.score}%"><span>${rd.score}%</span></div><div><h2>Asisten Cerdas</h2><p>Skor kesiapan dokumen perencanaan Anda.${rd.hints.length?' Yang perlu dilengkapi: '+rd.hints.map(h=>e(h.h)).join('; ')+'.':' Semua komponen utama sudah terpenuhi. 🎉'}</p></div></div>
+ <div class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-g="cz" data-k="${k}" class="${t==k?'on':''}">${l}</button>`).join('')}</div>${body()}`};
+
+/* ---------- INTEGRASI ---------- */
+const _dok=R.dok;R.dok=function(){let h=_dok.apply(this,arguments);try{if(S.ind.length&&cz().narDok!==false){const t=narCur();if(t)h=h.replace(/<h3>BAB II[^<]*<\/h3>/,m=>narHtml(t)+m)}}catch(x){}return h};
+const _dv=dashView;dashView=function(){let h=_dv.apply(this,arguments);try{const rd=ready(),b=`<div class="czb" data-a="nav" data-k="cer" style="--v:${rd.score}%"><div class="czr czs2"><span>${rd.score}%</span></div><div><b>🧠 Asisten Cerdas · Kesiapan dokumen ${rd.score}%</b><br><small>${rd.hints.length?'Berikutnya: '+e(rd.hints[0].h):'Semua komponen utama terpenuhi'}. Klik untuk narasi otomatis, pemeriksaan anggaran, dan simulasi pagu.</small></div></div>`;h=h.replace('<div class="d-row d-mid">',b+'<div class="d-row d-mid">')}catch(x){}return h};
+const _pg=postGo;postGo=function(){_pg();try{learn()}catch(x){}};
+const kg=NAV.find(g=>g[0]=='Analisis dan Rencana');(kg?kg[1]:NAV[NAV.length-1][1]).push(['cer','🧠','Asisten Cerdas']);
+const st=document.createElement('style');st.textContent=`.czh{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#4527d8,#7c5cff 60%,#38d6c4);color:#fff;border-radius:20px;padding:20px 24px;margin-bottom:16px;box-shadow:0 10px 30px #5b3df533}.czh h2{color:#fff;margin:0}.czh p{margin:4px 0 0;opacity:.95;max-width:760px}
+.czr{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff var(--v),#ffffff40 0);flex:none}.czr span{width:76px;height:76px;border-radius:50%;background:#5a3fe0;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.czr.czs2{width:58px;height:58px;background:conic-gradient(#5a3fe0 var(--v),#d9d2ff 0)}.czr.czs2 span{width:44px;height:44px;font-size:14px;background:#fff;color:#5a3fe0}
+.czb{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 12px #1a4fa026;border:1.5px solid #cfe0ff;color:#14246b}.czb:hover{filter:brightness(.98)}
+.czt td.y{color:#0a6b30;font-weight:700;text-align:center}.czt td.n{color:#b00020;font-weight:700;text-align:center}
+.czs{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}.czs.s3{background:#ffdada;color:#a31515}.czs.s2{background:#fff0c2;color:#7a5600}.czs.s1{background:#e8e6fb;color:#4a3ba8}
+.czsg{border:1px solid #d7d5ea;border-radius:10px;background:#fff;max-height:240px;overflow:auto}.czsg button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:8px 10px;cursor:pointer;font:inherit;font-size:12px;color:inherit}.czsg button:hover{background:#f4f2fe}
+@media print{.czh,.czb{display:none}}`;document.head.appendChild(st);
+
+/* ---------- EVENT ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a^="cz"]');if(!t)return;const a=t.dataset.a,d=t.dataset;
+ if(a=='czgen'){cz().nar=narasi();save();go();toast('Narasi disusun ulang dari data terbaru')}
+ else if(a=='czsave'){const ta=$('#czna');if(ta){cz().nar=ta.value;save();go();toast('Narasi disimpan')}}
+ else if(a=='czreset'){delete cz().nar;save();go();toast('Kembali ke narasi otomatis')}
+ else if(a=='czcopy'){copyTxt(d.w=='out'?($('#czout')||{}).value||'':($('#czna')||{}).value||narCur())}
+ else if(a=='czpri'){autoPri();save();go()}
+ else if(a=='czfixall'||a=='czfix1'){const n=fixChain(a=='czfix1'?d.k:null);save();go();toast(n?`${n} mata rantai ditambahkan. Lengkapi harga ARKAS di tab Saran Harga/Validator.`:'Tidak ada yang perlu ditambahkan.')}
+ else if(a=='czvfix'){const x=CZ.iss[+d.i];if(x&&x.fix){runFix(x.fix);go('cer')}}
+ else if(a=='czvall'){let n=0;CZ.iss.filter(x=>x.fix&&!x.man).forEach(x=>{try{x.fix();n++}catch(_){}});S.ark=S.ark.filter(x=>!x.__del);save();go();toast(n+' temuan diperbaiki')}
+ else if(a=='czpk'){const s=CZ.sug[+d.i];if(!s)return;const f=t.closest('form');
+  if(f){const set=(n,v)=>{const el=f.querySelector('[name="'+n+'"]');if(el&&v!=null&&v!=='')el.value=v};set('uraian',s.u);set('sat',s.sat);set('idb',s.idb);set('kr',s.kr);if(s.h)set('harga',s.h);const bx=f.querySelector('.czsg');if(bx)bx.style.display='none';toast(s.h?'Barang dan harga terisi dari saran':'Barang terisi; isi harga sesuai SBU/pasar')}
+  else{const r={std:'',kom:'',keg:'',uraian:s.u,nb:s.nb||s.u,kr:s.kr,idb:s.idb,ket:s.h?'Harga dari riwayat Anda':'Isi harga sesuai SBU/pasar',batas:0,bulan:'Januari',jml:1,sat:s.sat||'Paket',harga:s.h||0,sd:'BOS Reguler'};S.ark.push(r);arkFix(r);save();toast('Ditambahkan ke ARKAS'+(s.h?'':' (harga Rp0, lengkapi di ARKAS)'))}}
+ else if(a=='czmode'){CZ.sim.mode=d.m;go()}
+ else if(a=='czpct'){CZ.sim.pct=+d.v;go()}
+ else if(a=='czapply'){const cur=+syncPagu()||0;if(!cur)return;const P1=Math.round(cur*CZ.sim.pct/100);
+  if(CZ.sim.mode=='murid'&&!(+S.rk.pagMan>0)&&+S.sch.murid>0)S.sch.murid=Math.max(1,Math.round(S.sch.murid*CZ.sim.pct/100));else S.rk.pagMan=P1;
+  syncPagu();save();CZ.sim.pct=100;go('rkas');toast('Pagu menjadi '+rp(S.pagu)+'. Klik Susun RKAS Otomatis untuk menyusun ulang.')}
+ else if(a=='czprompt'){copyTxt(aiPrompt())}
+ else if(a=='czai'){const url=(cz().aiUrl||'').trim();if(!url)return toast('Isi alamat proxy dahulu, atau pakai Salin prompt');if(!navigator.onLine)return toast('Perangkat sedang offline');
+  const out=$('#czout'),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);t.disabled=true;toast('Menunggu jawaban AI…');
+  fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:aiPrompt()}),signal:ctl.signal}).then(r=>{if(!r.ok)throw Error('Proxy membalas '+r.status);return r.json()}).then(j=>{CZ.aiOut=String(j.text||'').trim()||'(Jawaban kosong)';if(out)out.value=CZ.aiOut;toast('Jawaban AI diterima. Periksa sebelum dipakai.')}).catch(x=>toast('Gagal memanggil AI: '+(x.name=='AbortError'?'waktu habis':x.message))).finally(()=>{clearTimeout(tm);t.disabled=false})}
+ else if(a=='czaiadd'){const v=($('#czout')||{}).value||CZ.aiOut;if(!v.trim())return toast('Belum ada hasil AI');const base=cz().nar!=null?cz().nar:narasi();cz().nar=(base?base+'\n\n':'')+'## Masukan Pengembangan dari Asisten AI\n\n'+v.trim();save();T.cz='nar';go();toast('Ditambahkan ke narasi; silakan periksa dan sunting')}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.cz=='narDok'){cz().narDok=t.checked;save()}else if(t.id=='czurl'){cz().aiUrl=t.value.trim();save();toast('Alamat proxy disimpan')}});
+let QT=0;document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.id=='czsl'){CZ.sim.pct=+t.value;const sv=$('#czsv'),sr=$('#czsr');if(sv)sv.textContent=t.value+'%';if(sr)sr.innerHTML=simRes()}
+ else if(t.id=='czq'){clearTimeout(QT);QT=setTimeout(()=>{const b=$('#czqr');if(!b)return;if(!t.value.trim()){b.style.display='none';return}suggest(t.value);b.innerHTML=sugHtml();b.style.display='block'},180)}
+ else if(t.name=='uraian'&&t.closest('#m form')){const f=t.closest('form');clearTimeout(QT);QT=setTimeout(()=>{let b=f.querySelector('.czsg');if(!b){b=document.createElement('div');b.className='czsg';b.style.margin='-4px 0 8px';t.closest('label').after(b)}
+  if(t.value.trim().length<3){b.style.display='none';return}suggest(t.value);b.innerHTML=sugHtml();b.style.display='block'},180)}});
+})();
+
+/* ===== SIPBD RINCI: uraian RKJM/RKT lebih lengkap, rincian per langkah RKT, cakupan Benahi ===== */
+(function(){
+const cz=()=>(S.cz=S.cz||{});
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const NL=(a)=>a.map((x,i)=>`${i+1}. ${x}`).join('\n');
+const _eJ=enrichJm,_eK=enrichKt;
+const JM_F=['sasaran','strat','kgt1','kgt2','kgt3','kgt4','ikb','pj'],KT_F=['langkah','jadwal','pjd','ikc','sdana'];
+
+function rjX(r){const I=rjInfo(r),c=code(r.ik),bs=S.ben.filter(b=>code(b.ik)==c);
+ return{...I,akarAll:uniq(bs.map(b=>b.akar)).slice(0,6),kegAll:uniq(bs.map(b=>b.keg)).slice(0,6),
+  insp:uniq(bs.flatMap(b=>String(b.insp||'').trim()?implList({impl:b.insp,keg:b.keg}):[])).slice(0,8)}}
+function richJm(r){const I=rjX(r),k=I.kegAll.length?I.kegAll:['perbaikan '+I.nama],keb=kebTxt(I.kom).trim(),y=n=>yrL(n);
+ const R={};
+ R.sasaran=[`Meningkatkan capaian ${I.nama} dari skor ${fx(r.awal)} (${I.cap}) menjadi ${fx(r.t4)} pada tahun ke-4.`,...I.akarAll.map(x=>`Mengatasi akar masalah: ${shr(x,170)}.`)].join('\n');
+ R.strat=`${RJ_STRAT[I.kom]||'Perbaikan layanan berbasis data rapor melalui kegiatan terencana, terukur, dan berkelanjutan'}.${I.akarAll.length?' Akar masalah yang ditangani: '+I.akarAll.map(x=>shr(x,150)).join('; ')+'.':''}`;
+ R.kgt1=NL(['Persiapan: membentuk tim pelaksana, menyusun rencana rinci, jadwal, dan kebutuhan anggaran.',...k.slice(0,3).map(x=>`Pelaksanaan awal: ${shr(x,200)}.`),...I.insp.slice(0,2).map(x=>`Langkah awal: ${shr(x,180)}.`),'Monitoring tiap triwulan dan pencatatan kendala.'])+(keb?'\n'+keb:'');
+ R.kgt2=NL(['Memperluas cakupan pelaksanaan kepada seluruh kelas/sasaran terkait.',...k.slice(0,4).map(x=>`Penguatan: ${shr(x,200)}.`),'Memperkuat kapasitas pelaksana melalui pelatihan dan pendampingan sebaya (KKG/komunitas belajar).','Menyesuaikan metode berdasarkan hasil refleksi tahun pertama dan data asesmen.']);
+ R.kgt3=NL(['Memantapkan pelaksanaan dan mengintegrasikannya ke dalam praktik rutin pembelajaran/layanan sekolah.',...k.slice(0,3).map(x=>`Pemantapan: ${shr(x,200)}.`),'Monitoring dan refleksi tiap triwulan dengan memanfaatkan data asesmen dan Rapor Pendidikan.','Mendokumentasikan praktik baik, pedoman, dan bahan pendukung.']);
+ R.kgt4=NL(['Mengevaluasi ketercapaian target tahun ke-4 terhadap skor rapor.','Mendokumentasikan praktik baik dan pembelajaran yang diperoleh.','Melembagakannya dalam kebijakan, SOP, dan program sekolah.','Menyusun masukan bagi RKJM periode berikutnya.']);
+ R.ikb=NL([1,2,3,4].map(n=>`Tahun ${n} (${y(n)}): skor ${I.nama} minimal ${fx(r['t'+n])}; kegiatan terlaksana sesuai jadwal; laporan dan dokumentasi tersedia.`));
+ R.pj=RJ_PJ[I.kom]||'Kepala sekolah; guru penanggung jawab; bendahara (SPJ)';
+ return R}
+function richKt(r){const kom=kompOf((r.keg||'')+' '+(r.ik||'')),nama=rjInfo(r).nama,jm=S.rkjm.find(x=>code(x.ik)==code(r.ik)),keb=kebTxt(kom).trim();
+ const it=String(r.impl||'').trim()?implList(r).slice(0,6):[],R={},L=[];
+ L.push('1. Rapat perencanaan: menetapkan tim pelaksana, sasaran, indikator capaian, dan jadwal kegiatan.');
+ L.push(`2. Persiapan: ${RT_PREP[kom]||'menyiapkan peserta, bahan, sarana, dan anggaran'}.${keb?' '+keb:''}`);
+ L.push(`3. Pelaksanaan: ${shr(r.keg,170)}.`);
+ it.forEach((x,i)=>L.push(`3.${i+1} ${shr(x,200)}`));
+ L.push('4. Monitoring: pemantauan berkala (bulanan/triwulan) dan pencatatan kendala serta tindak lanjutnya.');
+ L.push('5. Evaluasi: refleksi hasil bersama tim, membandingkan dengan indikator capaian, dan menetapkan perbaikan.');
+ L.push('6. Pelaporan: dokumentasi, pencatatan di ARKAS/BKU, dan SPJ BOSP.');
+ R.langkah=L.join('\n');
+ R.jadwal=BLN[kom]?'Bulan '+BLN[kom].join(', '):'Berkala tiap triwulan (Januari–Desember)';
+ R.pjd=RJ_PJ[kom]||'Kepala sekolah; guru penanggung jawab; bendahara (SPJ)';
+ R.ikc=NL(['Kegiatan terlaksana 100% sesuai jadwal.',`${jm?`Skor ${nama} minimal ${fx(jm.t1)} pada tahun ini.`:`Capaian ${nama} meningkat dibanding tahun lalu.`}`,'Bukti kegiatan (daftar hadir, foto, notulen) dan SPJ lengkap.']);
+ R.sdana='BOS Reguler – '+kom;return R}
+
+enrichJm=function(force){let n=0;S.rkjm.forEach(r=>{const R=richJm(r);JM_F.forEach(k=>{if(force||!r[k]){r[k]=String(R[k]).replace(/…\./g,'…');n++}})});return n};
+enrichKt=function(force){let n=0;S.rkt.forEach(r=>{const R=richKt(r);KT_F.forEach(k=>{if(force||!r[k]){r[k]=String(R[k]).replace(/…\./g,'…');n++}})});return n};
+
+function upgrade(kind){let n=0;const jm=kind=='jm',L=jm?S.rkjm:S.rkt,F=jm?JM_F:KT_F,basic=jm?_eJ:_eK,rich=jm?richJm:richKt,key=jm?'rkjm':'rkt';
+ L.forEach(r=>{const tmp={...r};F.forEach(k=>delete tmp[k]);const sv=S[key];S[key]=[tmp];try{basic(1)}finally{S[key]=sv}
+  const R=rich(r);F.forEach(k=>{const cur=r[k];if(!cur||cur===tmp[k]){const v=String(R[k]).replace(/…\./g,'…');if(cur!==v){r[k]=v;n++}}})});return n}
+
+/* ---------- rincian per langkah RKT ---------- */
+const stepW=(t,r)=>/rapat|persiapan/i.test(t)?'Sebelum pelaksanaan (bulan awal)':/pelaksanaan/i.test(t)?(r.jadwal||r.waktu||'-'):/monitoring|pemantauan/i.test(t)?'Bulanan/triwulan selama pelaksanaan':'Akhir kegiatan / akhir semester';
+const stepPJ=(t,r)=>/rapat/i.test(t)?'Kepala sekolah dan tim pelaksana':/persiapan/i.test(t)?'Tim pelaksana; bendahara (kebutuhan dana)':/pelaksanaan/i.test(t)?(r.pjd||r.pj||'Penanggung jawab kegiatan'):/monitoring|pemantauan/i.test(t)?'Kepala sekolah; koordinator kegiatan':/evaluasi/i.test(t)?'Kepala sekolah dan tim pelaksana':'Bendahara; operator ARKAS';
+const stepO=t=>/rapat/i.test(t)?'Notulen, daftar hadir, SK tim':/persiapan/i.test(t)?'Daftar kebutuhan, jadwal, bahan siap':/pelaksanaan/i.test(t)?'Dokumentasi, daftar hadir, hasil kegiatan':/monitoring|pemantauan/i.test(t)?'Catatan monitoring':/evaluasi/i.test(t)?'Laporan evaluasi dan rencana perbaikan':'Laporan, SPJ, pencatatan ARKAS/BKU';
+function langkahRows(){const out=[];S.rkt.forEach(r=>{const b=r.biaya=='Ya'?biayaKeg(r):0;let tahap='';
+ String(r.langkah||'').split(/\n+/).filter(Boolean).forEach(l=>{const m=l.match(/^(\d+(?:\.\d+)*)\.?\s+(?:([^:]{2,40}):\s*)?([\s\S]*)$/);if(!m)return;const sub=m[1].includes('.');if(m[2])tahap=m[2];
+  out.push({ik:r.ik,keg:r.keg,tahap:tahap||'-',no:m[1],u:m[3],w:sub?'':stepW(tahap,r),pj:sub?'':stepPJ(tahap,r),o:sub?'':stepO(tahap),b:(!sub&&/pelaksanaan/i.test(tahap)&&b)?b:null})})});return out}
+function langkahCard(){const L=langkahRows();if(!L.length)return '';
+ return `<div class="card"><div class="top"><div><h3>Rincian per Langkah (RKT)</h3><div class="sub">Setiap langkah pelaksanaan dipecah menjadi baris sendiri dengan waktu, penanggung jawab, output, dan biaya. Biaya hanya dicantumkan pada tahap Pelaksanaan.</div></div><div><button class="g" data-a="czxlk">📥 Excel rincian langkah</button></div></div>
+ ${tb(['No','Indikator','Kegiatan benahi','Tahap','Uraian langkah','Waktu','Penanggung jawab','Output/bukti','Perkiraan biaya'],L.slice(0,300).map((x,i)=>`<tr><td>${e(x.no)}</td><td>${e(x.ik)}</td><td><small>${e(shr(x.keg,90))}</small></td><td>${e(x.tahap)}</td><td><small>${e(x.u)}</small></td><td><small>${e(x.w)}</small></td><td><small>${e(x.pj)}</small></td><td><small>${e(x.o)}</small></td><td>${x.b?rp(x.b):''}</td></tr>`))}${L.length>300?`<p class="sub">300 dari ${L.length} baris ditampilkan; seluruhnya ada di file Excel.</p>`:''}</div>`}
+
+/* ---------- cakupan Benahi ---------- */
+const _ab=autoBen;
+autoBen=function(){const m=cz().cakupan||'pri';let n=_ab();if(m=='pri')return n;
+ const pri=new Set(S.pri),cnt={},seen=S.rek.concat(S.rekP);
+ const ok=new Set(m=='sk'?main().filter(i=>i.l=='Kurang'||i.l=='Sedang').map(i=>i.k):seen.map(r=>r.ik));
+ seen.forEach(r=>{const k=r.ik;if(!ok.has(k)||pri.has(k))return;cnt[k]=(cnt[k]||0);if(cnt[k]>=3)return;const a=addBen([r]);if(a){cnt[k]++;n+=a}});return n};
+const CAK=[['pri','Prioritas saja (bawaan)'],['sk','Prioritas + semua indikator Sedang/Kurang'],['all','Prioritas + semua rekomendasi rapor']];
+const cakBox=()=>`<div class="card"><label style="margin:0">Cakupan "Isi otomatis dari prioritas"<select id="czcak">${CAK.map(([v,l])=>`<option value="${v}" ${(cz().cakupan||'pri')==v?'selected':''}>${l}</option>`).join('')}</select></label><small>Indikator di luar prioritas dibatasi maksimal 3 baris rekomendasi per indikator. Setelah mengubah cakupan, klik tombol isi otomatis; baris yang sudah ada tidak dihapus. Lalu buat ulang RKJM dan RKT dari Benahi.</small></div>`;
+
+/* ---------- tampilan ---------- */
+const _rb=R.ben;R.ben=function(){let h=_rb.apply(this,arguments);return h.replace('<div class="card">',cakBox()+'<div class="card">')};
+const UPB=k=>`<button class="p" data-a="czup" data-k="${k}" title="Ubah uraian bawaan menjadi versi rinci; isian yang sudah Anda ubah sendiri tidak ditimpa">✨ Perkaya uraian</button> `;
+const _rj=R.rkjm;R.rkjm=function(){return _rj.apply(this,arguments).replace('<button class="g" data-a="kjm">',UPB('jm')+'<button class="g" data-a="kjm">')};
+const _rt=R.rkt;R.rkt=function(){return _rt.apply(this,arguments).replace('<button class="g" data-a="kkt">',UPB('kt')+'<button class="g" data-a="kkt">')+langkahCard()};
+
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a="czup"],[data-a="czxlk"]');if(!t)return;
+ if(t.dataset.a=='czup'){const jm=t.dataset.k=='jm';if(!(jm?S.rkjm:S.rkt).length)return toast('Belum ada data. Buat dahulu dari Benahi.');const n=upgrade(t.dataset.k);save();go();toast(n?`Uraian diperkaya (${n} isian). Isian yang Anda ubah sendiri tidak ditimpa.`:'Tidak ada uraian bawaan yang perlu diperkaya.')}
+ else{const L=langkahRows();if(!L.length)return;const ws=XLSX.utils.aoa_to_sheet([['No','Indikator','Kegiatan benahi','Tahap','Uraian langkah','Waktu','Penanggung jawab','Output/bukti','Perkiraan biaya (Rp)'],...L.map(x=>[x.no,x.ik,x.keg,x.tahap,x.u,x.w,x.pj,x.o,x.b||''])]);
+  ws['!cols']=[{wch:6},{wch:28},{wch:40},{wch:16},{wch:60},{wch:26},{wch:30},{wch:28},{wch:16}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Rincian Langkah RKT');XLSX.writeFile(wb,'RKT-Rincian-Langkah.xlsx')}});
+document.addEventListener('change',ev=>{if(ev.target.id=='czcak'){cz().cakupan=ev.target.value;save();toast('Cakupan diubah. Klik "Isi otomatis dari prioritas" untuk menerapkan.')}});
+})();
 
 norm();
 go();
